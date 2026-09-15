@@ -46,7 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t flag = 0x00;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -126,10 +126,22 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
-	  HAL_Delay(1000);
 	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
-	  HAL_Delay(1000);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, ORANGE_LED_Pin, GPIO_PIN_RESET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, RED_LED_Pin, GPIO_PIN_RESET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, BLUE_LED_Pin, GPIO_PIN_RESET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, BLUE_LED_Pin, GPIO_PIN_SET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, RED_LED_Pin, GPIO_PIN_SET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, ORANGE_LED_Pin, GPIO_PIN_SET);
+	  HAL_Delay(125);
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
+	  HAL_Delay(125);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -207,14 +219,14 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|ORANGE_LED_Pin|RED_LED_Pin|BLUE_LED_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : GREEN_LED_Pin */
-  GPIO_InitStruct.Pin = GREEN_LED_Pin;
+  /*Configure GPIO pins : GREEN_LED_Pin ORANGE_LED_Pin RED_LED_Pin BLUE_LED_Pin */
+  GPIO_InitStruct.Pin = GREEN_LED_Pin|ORANGE_LED_Pin|RED_LED_Pin|BLUE_LED_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GREEN_LED_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
 
 }
 
