@@ -46,16 +46,13 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t flag = 0x00;
-uint8_t pulse = 1;
-uint8_t pause = 9;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
+void MakePulse(Pin_PulseTypeDef* str);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -121,17 +118,19 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  Pin_PulseTypeDef FirstStr;
+  FirstStr.Pins = 12;
+  FirstStr.Pulse = 1000;
+  FirstStr.Pause = 1000;
+  FirstStr.Quantity = 5;
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  HAL_GPIO_WritePin(GPIOI, BLUE_LED_Pin|RED_LED_Pin|ORANGE_LED_Pin|GREEN_LED_Pin, GPIO_PIN_RESET);
-	  HAL_Delay(pulse);
-	  HAL_GPIO_WritePin(GPIOI, BLUE_LED_Pin|RED_LED_Pin|ORANGE_LED_Pin|GREEN_LED_Pin, GPIO_PIN_SET);
-	  HAL_Delay(pause);
+	  MakePulse(&FirstStr);
+	  HAL_Delay(5000);
     /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */
   }
@@ -231,16 +230,14 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
-	if (flag == 0x00) {
-		pulse+=1;
-		pause-=1;
-		if (pulse > 9) flag = ~(flag);
-	}
-	if (flag == 0xFF) {
-		pulse-=1;
-		pause+=1;
-		if (pulse < 1) flag = ~(flag);
+void MakePulse(Pin_PulseTypeDef* str)
+{
+	uint8_t i;
+	for (i = 0; i < str->Quantity; i++){
+		GPIOI->ODR|=1<<str->Pins;
+		HAL_Delay(str->Pulse);
+		GPIOI->ODR&=(~(1<<str->Pins));
+		HAL_Delay(str->Pause);
 	}
 }
 /* USER CODE END 4 */
