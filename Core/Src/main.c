@@ -47,8 +47,9 @@
 
 /* USER CODE BEGIN PV */
 uint8_t pulse = 1;
-uint8_t pause = 9;
+uint8_t pause = 19;
 uint8_t flag = 0x00;
+uint8_t i = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -134,6 +135,7 @@ Error_Handler();
   LL_GPIO_SetPinPull(GPIOI, LL_GPIO_PIN_15, LL_GPIO_PULL_NO);
 
   LL_GPIO_ResetOutputPin(GPIOI, LL_GPIO_PIN_13|LL_GPIO_PIN_15);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -146,20 +148,20 @@ Error_Handler();
 	  LL_GPIO_TogglePin(GPIOI, LL_GPIO_PIN_12|LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
 	  LL_mDelay(pause);
 	  if (flag == 0x00){
-		  pulse++;
-		  pause--;
-		  if (pulse > 9) {
+		  pulse+=1;
+		  pause-=1;
+		  if (pulse > 19) {
 			  flag = 0xFF;
-			  pulse--;
-			  pause++;
+			  pulse-=1;
+			  pause+=1;
 		  }
 	  } else {
-		  pulse--;
-		  pause++;
-		  if (pause > 9) {
+		  pulse-=1;
+		  pause+=1;
+		  if (pause > 19) {
 			  flag = 0x00;
-			  pulse++;
-			  pause--;
+			  pulse+=1;
+			  pause-=1;
 		  }
 	  }
     /* USER CODE BEGIN 3 */
