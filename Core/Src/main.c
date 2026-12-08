@@ -50,6 +50,7 @@ uint8_t pulse = 1;
 uint8_t pause = 19;
 uint8_t flag = 0x00;
 uint8_t i = 0;
+uint8_t newvar=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
